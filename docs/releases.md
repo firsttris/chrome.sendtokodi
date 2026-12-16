@@ -1,5 +1,8 @@
 ---
-description: How SendToKodi extension releases work. Version bump workflow, vX.Y.Z tags, the GitHub release with both packages, automatic uploads to the Chrome Web Store, Mozilla Add-ons and Microsoft Edge Add-ons, required secrets.
+description: >-
+  How SendToKodi extension releases work. Version bump workflow, vX.Y.Z tags, the GitHub release with both
+  packages, automatic uploads to the Chrome Web Store, Mozilla Add-ons and Microsoft Edge Add-ons, required
+  secrets.
 ---
 
 # Releases

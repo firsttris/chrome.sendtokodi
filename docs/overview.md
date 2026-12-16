@@ -1,5 +1,7 @@
 ---
-description: Documentation for the SendToKodi browser extension for Chrome, Firefox and Edge. Install it, connect it to Kodi, send videos with one click, a shortcut or the context menu, fix connection problems.
+description: >-
+  Documentation for the SendToKodi browser extension for Chrome, Firefox and Edge. Install it, connect it to
+  Kodi, send videos with one click, a shortcut or the context menu, fix connection problems.
 ---
 
 # SendToKodi documentation

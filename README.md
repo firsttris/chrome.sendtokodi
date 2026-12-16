@@ -1,199 +1,202 @@
 <div align="center">
 
-# SendToKodi Browser Extension: Send YouTube, Twitch and 1000+ Sites to Kodi
+<h1>Watch it in the browser. Play it on Kodi.</h1>
 
-**Watch it in the browser, play it on the big screen.**<br>
-SendToKodi for Chrome, Firefox and Edge sends the video you are watching to [Kodi](https://kodi.tv) with one click:
-YouTube, Twitch, Vimeo, SoundCloud and [1000+ other websites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
+<img src="./store-assets/banner/1280x800.png" alt="SendToKodi: a tablet sends the video from the browser to Kodi on the TV" width="900">
 
-[![Check Build](https://github.com/firsttris/chrome.sendtokodi/actions/workflows/check_build.yml/badge.svg)](https://github.com/firsttris/chrome.sendtokodi/actions/workflows/check_build.yml)
-[![Release](https://img.shields.io/github/v/release/firsttris/chrome.sendtokodi?logo=github&label=release)](https://github.com/firsttris/chrome.sendtokodi/releases/latest)
+**The "cast to Kodi" button for Chrome, Firefox and Edge: YouTube, Twitch, Vimeo and 1000+ other websites.**
+
+One click, and the video in your tab plays on the big screen, in the best quality the site offers, with Kodi's
+player, subtitles and remote. No screen mirroring, no tracking, no server in between.
+
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gbcpfpcacakaadapjcdchbdmdnfbnbaf?label=Chrome&logo=googlechrome&logoColor=white)](https://chrome.google.com/webstore/detail/sendtokodi/gbcpfpcacakaadapjcdchbdmdnfbnbaf)
 [![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/gbcpfpcacakaadapjcdchbdmdnfbnbaf?label=Chrome%20Users)](https://chrome.google.com/webstore/detail/sendtokodi/gbcpfpcacakaadapjcdchbdmdnfbnbaf)
 [![Mozilla Add-on](https://img.shields.io/amo/v/sendtokodi?label=Firefox&logo=firefox&logoColor=white)](https://addons.mozilla.org/firefox/addon/sendtokodi/)
 [![Mozilla Add-on Users](https://img.shields.io/amo/users/sendtokodi?label=Firefox%20Users)](https://addons.mozilla.org/firefox/addon/sendtokodi/)
+[![Check Build](https://github.com/firsttris/chrome.sendtokodi/actions/workflows/check_build.yml/badge.svg)](https://github.com/firsttris/chrome.sendtokodi/actions/workflows/check_build.yml)
+[![Release](https://img.shields.io/github/v/release/firsttris/chrome.sendtokodi?logo=github&label=release)](https://github.com/firsttris/chrome.sendtokodi/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE.md)
-[![Docs](https://img.shields.io/badge/docs-firsttris.github.io%2Fchrome.sendtokodi-4f46e5?logo=materialformkdocs&logoColor=white)](https://firsttris.github.io/chrome.sendtokodi/)
-<br>
-[![Manifest V3](https://img.shields.io/badge/Manifest-V3-17b2e7)](https://firsttris.github.io/chrome.sendtokodi/how-it-works.html)
-[![No tracking](https://img.shields.io/badge/Tracking-none-brightgreen)](PRIVACY.md)
-[![Kodi 19+](https://img.shields.io/badge/Kodi-19%2B-17B2E7?logo=kodi&logoColor=white)](https://github.com/firsttris/plugin.video.sendtokodi)
+[![Docs](https://img.shields.io/badge/Docs-firsttris.github.io-17b2e7?logo=zensical&logoColor=white)](https://firsttris.github.io/chrome.sendtokodi/)
 
-[Install](#-install) •
-[Setup](#-setup-in-3-steps) •
-[Usage](#-usage) •
-[Troubleshooting](#-troubleshooting) •
-[Privacy](#-privacy--permissions) •
-[Documentation](https://firsttris.github.io/chrome.sendtokodi/)
+[Why?](#why-sendtokodi) •
+[Features](#features) •
+[Quick start](#quick-start) •
+[FAQ](#faq) •
+[Documentation](https://firsttris.github.io/chrome.sendtokodi/) •
+[Development](#development)
 
-<img src="./store-assets/banner/1280x800.png" alt="SendToKodi: send a video from the browser to Kodi" width="800">
+🖼️ **[Tour in pictures](https://firsttris.github.io/chrome.sendtokodi/)**: popup, context menu, shortcuts and several Kodi devices
 
 </div>
 
-<p align="center">
-  <img src="./store-assets/screenshots/popup.png" alt="The SendToKodi popup with the current tab's URL and the Play button" width="300" />
-  &nbsp;&nbsp;
-  <img src="./store-assets/screenshots/popup-settings.png" alt="Connection settings in the popup" width="300" />
-</p>
+## Why SendToKodi?
 
-## 💡 Why SendToKodi?
+**You found a video on your laptop. You want to watch it on the TV.** 📺
 
-You found a video on your laptop and want to watch it on the TV. Instead of mirroring your screen or typing a URL into
-Kodi, you click the SendToKodi icon, and Kodi plays the video on its own, in the best quality the site offers, with
-Kodi's player, subtitles and remote. Your browser only sends the link; the
+Instead of mirroring your screen or typing a URL into Kodi, you click the SendToKodi icon, and Kodi plays the video
+on its own. Your browser only sends the link; the
 [SendToKodi Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi) resolves it with
-[yt-dlp](https://github.com/yt-dlp/yt-dlp). Think of it as a **"cast to Kodi" button** that works on every video site.
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) and plays it.
 
-## ✨ Features
+- **One click, no copy and paste**: the URL of the current tab is already filled in
+- **Kodi does the playing**: best quality, Kodi's player and remote, and your laptop can go to sleep
+- **Private by design**: the extension may only talk to your Kodi, never to the websites you visit, and collects no data
+- **Every browser**: Chrome, Firefox, Edge, Brave, Vivaldi, Opera, and Firefox for Android
 
-- 🎬 **One click to Kodi**: Open the popup on any video page and press **Play**. The URL of the current tab is already filled in.
-- 📋 **Queue instead of interrupting**: Add videos to Kodi's playlist while something else is playing.
-- 🖱️ **Context menu**: Right-click a link, video or page and choose **Play on Kodi** or **Add to Kodi queue**, without opening the video.
-- ⌨️ **Keyboard shortcuts**: `Alt+Shift+K` plays the current tab, `Alt+Shift+Q` queues it, without opening the popup.
-- 🔄 **Several Kodi devices**: Save a connection for each one (living room, bedroom, …) and switch between them.
-- 🟢 **Connection status**: See at a glance whether your Kodi is reachable.
-- 🌍 **English and German**, follows your browser language.
-- 🔒 **Private**: No tracking and no servers in between. Your browser talks directly to your Kodi, and the extension asks for access to that one address only, never to the websites you visit.
-- 🧩 **Chrome, Firefox, Edge, Brave, Vivaldi, Opera**, and Firefox for Android.
+## Features
 
-## 📦 Install
+In short; the details are on the linked page of the [documentation](https://firsttris.github.io/chrome.sendtokodi/).
 
-<div align="center">
+| Area | What SendToKodi does |
+|---|---|
+| 🎬 [Play](https://firsttris.github.io/chrome.sendtokodi/usage.html) | Open the popup on any video page and press **Play**, or paste any URL and press `Enter`; **Stop** ends playback |
+| 📋 [Queue](https://firsttris.github.io/chrome.sendtokodi/usage.html) | **Add to Queue** puts the video behind what is playing, without interrupting it |
+| 🖱️ [Context menu](https://firsttris.github.io/chrome.sendtokodi/usage.html) | Right-click a link, video or page: **Play on Kodi** or **Add to Kodi queue**, without opening the video |
+| ⌨️ [Shortcuts](https://firsttris.github.io/chrome.sendtokodi/usage.html) | `Alt+Shift+K` plays the current tab, `Alt+Shift+Q` queues it; the icon shows **✓** or **!** |
+| 🔄 [Several devices](https://firsttris.github.io/chrome.sendtokodi/setup.html) | A connection for each Kodi (living room, bedroom, …), switchable in the popup, with an online badge |
+| 🔐 [HTTPS and remote Kodi](https://firsttris.github.io/chrome.sendtokodi/setup.html) | Kodi behind a reverse proxy with HTTPS, or on another network through a VPN |
+| 🔒 [Privacy](https://firsttris.github.io/chrome.sendtokodi/privacy.html) | No tracking, no analytics, access to your Kodi's address only, requested when you first need it |
 
-[![Available in the Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-brightgreen?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chrome.google.com/webstore/detail/sendtokodi/gbcpfpcacakaadapjcdchbdmdnfbnbaf)
-[![Get the Add-On for Firefox](https://img.shields.io/badge/Firefox%20Add--ons-Install-orange?style=for-the-badge&logo=firefox&logoColor=white)](https://addons.mozilla.org/firefox/addon/sendtokodi/)
-[![Get the Add-On for Edge](https://img.shields.io/badge/Edge%20Add--ons-Install-blue?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/sendtokodi/cfaaejdnkempodfadjkjfblimmakeaij)
+Also: English and German, following the browser language, and Manifest V3.
 
-</div>
+## Screenshots
 
-It also works in other Chromium-based browsers such as Brave, Vivaldi and Opera via the Chrome Web Store, and in
-Firefox for Android via Mozilla Add-ons.
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="./store-assets/screenshots/popup.png" alt="The SendToKodi popup with the current tab's URL, the Play button and Add to Queue" width="340"><br><sub><b>Popup</b>: the current tab is already filled in</sub></td>
+    <td width="50%" align="center"><img src="./store-assets/screenshots/popup-settings.png" alt="Connection settings in the popup: name, IP address, port, username and password" width="340"><br><sub><b>Connection</b>: address, port and login of your Kodi</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="./store-assets/screenshots/options.png" alt="The settings page with the connection list, the connection form, the Kodi setup steps and the shortcuts"><br><sub><b>Settings page</b>: several Kodi devices, the setup steps in Kodi and the shortcuts</sub></td>
+  </tr>
+</table>
 
-## 🚀 Setup in 3 steps
+## SendToKodi and the alternatives
 
-### 1. Install the SendToKodi add-on in Kodi
+| | How it works | Difference |
+|---|---|---|
+| Screen mirroring (Miracast, AirPlay, tab casting) | The laptop renders the video and streams its screen | Lower quality, the laptop has to stay on; with SendToKodi Kodi fetches the video itself |
+| Chromecast | The site's own cast button sends the video to a Chromecast | Only sites with a cast button; SendToKodi works on every site yt-dlp supports, on the Kodi you already have |
+| A Kodi add-on per site (e.g. a YouTube add-on) | Browse the site on the TV with the remote | Searching with a remote is slow; with SendToKodi you find the video in the browser and send it |
+| Kore or the Kodi web interface | Paste the URL by hand | Works, but every time; the extension takes the URL from the tab |
 
-The browser extension only tells Kodi *what* to play. The **[SendToKodi Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi)**
-does the actual work: it uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) to resolve the website into a playable
-stream. Follow its [installation guide](https://firsttris.github.io/plugin.video.sendtokodi/installation.html).
+## Quick start
 
-### 2. Allow remote control in Kodi
+1. **Install the extension** from the
+   [Chrome Web Store](https://chrome.google.com/webstore/detail/sendtokodi/gbcpfpcacakaadapjcdchbdmdnfbnbaf),
+   [Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/sendtokodi/) or
+   [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/sendtokodi/cfaaejdnkempodfadjkjfblimmakeaij).
+   Brave, Vivaldi and Opera use the Chrome Web Store.
+2. **Install the SendToKodi add-on in Kodi**: it resolves the website into a playable stream. Follow its
+   [installation guide](https://firsttris.github.io/plugin.video.sendtokodi/installation.html).
+3. **Allow remote control in Kodi**: *Settings → Services → Control*, turn on *Allow remote control via HTTP*, note
+   the port (default `8080`) and set a username and password. The IP address is under
+   *Settings → System information → Network*.
+4. **Connect**: click the SendToKodi icon, then the ⚙️ gear, enter IP, port, username and password and click
+   **Test Connection**. When the browser asks for access to your Kodi, click **Allow**.
 
-1. In Kodi, open **Settings → Services → Control**.
-2. Turn on **Allow remote control via HTTP**.
-3. Note the **port** (default `8080`) and set a **username** and **password**.
+When the badge says **Online**, open a video and press **Play**. Several devices, HTTPS and Kodi on another network:
+[Setup guide](https://firsttris.github.io/chrome.sendtokodi/setup.html).
 
-You can find the IP address of your Kodi device under **Settings → System information → Network**.
+## FAQ
 
-### 3. Connect the extension
+<details>
+<summary><b>Which sites work?</b></summary>
 
-1. Click the SendToKodi icon in the browser toolbar and then the ⚙️ gear icon.
-2. Enter the IP address, port, username and password from step 2.
-3. Click **Test Connection**. When the browser asks for access to your Kodi, click **Allow**.
+Everything [yt-dlp supports](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md), plus direct links to
+media files. DRM-protected services (Netflix, Disney+, Prime Video) do not work.
+</details>
 
-When you see *Connection successful* and the status badge says **Online**, you're done. For more room, use the full
-settings page via the ↗ icon in the popup (or *Extension options* in your browser). Several devices, HTTPS behind a
-reverse proxy and Kodi on another network: [Setup guide](https://firsttris.github.io/chrome.sendtokodi/setup.html).
+<details>
+<summary><b>Do I need the Kodi add-on?</b></summary>
 
-<p align="center">
-  <img src="./store-assets/screenshots/options.png" alt="The settings page with the connection list, the connection form, the Kodi setup steps and the shortcuts" width="100%" />
-</p>
+Yes. The extension tells Kodi *what* to play; the [Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi)
+resolves the link and plays it.
+</details>
 
-## 🎬 Usage
+<details>
+<summary><b>Kodi starts, but the video doesn't play. What now?</b></summary>
 
-| What you want | How to do it |
-| --- | --- |
-| Play the current tab | Click the SendToKodi icon → **Play**, or press `Alt+Shift+K` |
-| Add the current tab to the queue | Click the icon → **Add to Queue**, or press `Alt+Shift+Q` |
-| Play a link without opening it | Right-click the link → **Play on Kodi** |
-| Queue a link | Right-click the link → **Add to Kodi queue** |
-| Play any URL | Paste it into the popup's URL field and press `Enter` |
-| Stop playback | Click the icon → **Stop** |
-| Switch Kodi devices | Pick another connection in the popup's dropdown |
+That is the Kodi add-on's part: update yt-dlp in its settings and see its
+[troubleshooting guide](https://firsttris.github.io/plugin.video.sendtokodi/troubleshooting.html). Every message of
+the extension itself, with cause and fix, is in the
+[extension's troubleshooting guide](https://firsttris.github.io/chrome.sendtokodi/troubleshooting.html).
+</details>
 
-When you use the context menu or a shortcut, the toolbar icon briefly shows **✓** if it worked or **!** if it didn't.
-Hover over the icon to read the message.
+<details>
+<summary><b>What does the extension store, and what may it access?</b></summary>
 
-**Changing the shortcuts:** open `chrome://extensions/shortcuts` (Chrome, Brave, …), `edge://extensions/shortcuts`
-(Edge) or, in Firefox, `about:addons` → ⚙️ → *Manage Extension Shortcuts*.
-
-## 🔧 Troubleshooting
-
-- **"Connection failed – Kodi not reachable":** Kodi running, same network, correct IP and port, *Allow remote
-  control via HTTP* on, *Use HTTPS* off (Kodi itself only speaks HTTP), no firewall on the port.
-- **"Wrong username or password":** use exactly the credentials from Kodi's *Settings → Services → Control*.
-- **"Access to Kodi was not granted":** click **Test Connection** in the popup again and choose **Allow**. The
-  context menu and the shortcuts can't show this prompt, so test once from the popup first.
-- **"Kodi error: … – is the SendToKodi addon installed?":** the Kodi add-on is missing or outdated. Install or
-  update it.
-- **Kodi starts, but the video doesn't play:** that's the Kodi add-on's part. Update yt-dlp in its settings and see its
-  [troubleshooting guide](https://firsttris.github.io/plugin.video.sendtokodi/troubleshooting.html).
-
-Every message, with its cause and fix, is in the
-[troubleshooting guide](https://firsttris.github.io/chrome.sendtokodi/troubleshooting.html). Still stuck?
-[Open an issue](https://github.com/firsttris/chrome.sendtokodi/issues) with your browser, Kodi version and the error
-message.
-
-## 🔐 Privacy & permissions
-
-SendToKodi collects **no data**. There is no tracking and no analytics, and no server sits between your browser and
-Kodi. Your connections (including the Kodi password) are stored in your browser's extension storage and synced with
-your browser account if you have sync turned on.
+Your connections, including the Kodi password, in the browser's extension storage (synced with your browser account
+if sync is on). Nothing else, and nothing is sent anywhere but to your Kodi.
 
 | Permission | Why |
 | --- | --- |
-| Access to your Kodi's address (e.g. `http://192.168.1.100`) | To send commands to Kodi. Requested only when you first test a connection or play something. |
-| Active tab | To read the URL of the current tab, only when you click the icon or use a shortcut. |
-| Context menus | For *Play on Kodi* and *Add to Kodi queue*. |
-| Storage | To save your Kodi connections. |
+| Your Kodi's address (e.g. `http://192.168.1.100`) | To send commands to Kodi; requested when you first test a connection or play something |
+| Active tab | To read the URL of the current tab, only when you click the icon or use a shortcut |
+| Context menus | For *Play on Kodi* and *Add to Kodi queue* |
+| Storage | To save your Kodi connections |
 
-The extension does **not** need access to the websites you visit. All code is open source and can be reviewed in
-this repository. Full details: [Privacy Policy](./PRIVACY.md) ·
-[Privacy & permissions](https://firsttris.github.io/chrome.sendtokodi/privacy.html).
+Details: [Privacy Policy](./PRIVACY.md) · [Privacy & permissions](https://firsttris.github.io/chrome.sendtokodi/privacy.html).
+</details>
 
-## ❓ FAQ
+<details>
+<summary><b>Does it work from a different network?</b></summary>
 
-**Which sites work?** Everything [yt-dlp supports](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md),
-plus direct links to media files. DRM-protected services (Netflix, Disney+, Prime Video) do not work.
+Only if the browser can reach Kodi's address, for example through a VPN or a reverse proxy with HTTPS. See
+[Kodi on another network](https://firsttris.github.io/chrome.sendtokodi/setup.html#kodi-on-another-network).
+</details>
 
-**Do I need the Kodi add-on?** Yes. The extension sends the link, the add-on resolves and plays it.
+<details>
+<summary><b>Is there an Android or iOS version?</b></summary>
 
-**Does it work from a different network?** Only if the browser can reach Kodi's address, for example through a VPN or
-a reverse proxy with HTTPS. See the [setup guide](https://firsttris.github.io/chrome.sendtokodi/setup.html#kodi-on-another-network).
+Firefox for Android runs the extension. Otherwise use Kore on Android and the Apple Shortcut on iPhone and Mac; both
+are described in the [Kodi add-on's documentation](https://firsttris.github.io/plugin.video.sendtokodi/usage.html).
+</details>
 
-**Is there an Android or iOS version?** Use Kore on Android and the Apple Shortcut on iPhone and Mac; both are
-described in the [Kodi add-on's documentation](https://firsttris.github.io/plugin.video.sendtokodi/usage.html).
+<details>
+<summary><b>How do I change the shortcuts?</b></summary>
 
-## 📖 Documentation
+Open `chrome://extensions/shortcuts` (Chrome, Brave, …), `edge://extensions/shortcuts` (Edge) or, in Firefox,
+`about:addons` → ⚙️ → *Manage Extension Shortcuts*.
+</details>
 
-The full documentation is at **[firsttris.github.io/chrome.sendtokodi](https://firsttris.github.io/chrome.sendtokodi/)**:
-[installation](https://firsttris.github.io/chrome.sendtokodi/installation.html),
-[setup](https://firsttris.github.io/chrome.sendtokodi/setup.html),
-[usage](https://firsttris.github.io/chrome.sendtokodi/usage.html),
-[troubleshooting](https://firsttris.github.io/chrome.sendtokodi/troubleshooting.html),
-[privacy & permissions](https://firsttris.github.io/chrome.sendtokodi/privacy.html),
-[how it works](https://firsttris.github.io/chrome.sendtokodi/how-it-works.html),
-[development](https://firsttris.github.io/chrome.sendtokodi/development.html) and
-[releases](https://firsttris.github.io/chrome.sendtokodi/releases.html). The source is in [docs/](docs/).
+## Documentation
 
-## 🤝 Contributing
+Everything in detail, with search: **https://firsttris.github.io/chrome.sendtokodi/**. To get started
+[Installation](https://firsttris.github.io/chrome.sendtokodi/installation.html) and
+[Setup](https://firsttris.github.io/chrome.sendtokodi/setup.html), when something fails
+[Troubleshooting](https://firsttris.github.io/chrome.sendtokodi/troubleshooting.html), for the background
+[How it works](https://firsttris.github.io/chrome.sendtokodi/how-it-works.html). The source is in [docs/](docs/).
 
-Bug reports, ideas and pull requests are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to build and run
-the extension locally and how releases work.
+## Development
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)](https://bun.sh)
+[![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)](https://vite.dev)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-17b2e7)](https://firsttris.github.io/chrome.sendtokodi/how-it-works.html)
+
+Building, loading the extension in Chrome and Firefox, checks, tests and releases:
+[CONTRIBUTING.md](./CONTRIBUTING.md) and [Development](https://firsttris.github.io/chrome.sendtokodi/development.html).
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome! If a site does not play although the extension reports success,
+the cause is on the Kodi side: please report it at the
+[Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi/issues).
 
 **Thanks to our contributors:**
-
-- [@eeshugerman](https://github.com/eeshugerman): Mozilla support ([#3](https://github.com/firsttris/chrome.sendtokodi/pull/3))
-- [@mauman](https://github.com/mauman): Firefox manifest fixes ([#14](https://github.com/firsttris/chrome.sendtokodi/pull/14))
+[@eeshugerman](https://github.com/eeshugerman) (Mozilla support, [#3](https://github.com/firsttris/chrome.sendtokodi/pull/3)),
+[@mauman](https://github.com/mauman) (Firefox manifest fixes, [#14](https://github.com/firsttris/chrome.sendtokodi/pull/14)).
 
 ---
 
 <div align="center">
 
-⭐ Like SendToKodi? A [star on GitHub](https://github.com/firsttris/chrome.sendtokodi) helps others find it.<br>
-🐛 [Report a bug](https://github.com/firsttris/chrome.sendtokodi/issues/new) · 💡 [Request a feature](https://github.com/firsttris/chrome.sendtokodi/issues/new)
+⭐ **Like SendToKodi?** A [star on GitHub](https://github.com/firsttris/chrome.sendtokodi) helps others find it.
+
+[Report a bug](https://github.com/firsttris/chrome.sendtokodi/issues/new) &nbsp;·&nbsp; [Request a feature](https://github.com/firsttris/chrome.sendtokodi/issues/new) &nbsp;·&nbsp; [Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi)
 
 <sub>License: <a href="LICENSE.md">MIT</a> · © Tristan Teufel and contributors<br>
-Kodi is a trademark of the XBMC Foundation. This project is not affiliated with the XBMC Foundation, Google, Mozilla or Microsoft.</sub>
+Kodi is a trademark of the XBMC Foundation. Chrome, Firefox and Edge are trademarks of their owners. This project is not affiliated with the XBMC Foundation, Google, Mozilla or Microsoft.</sub>
 
 </div>

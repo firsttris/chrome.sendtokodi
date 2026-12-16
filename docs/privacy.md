@@ -1,5 +1,8 @@
 ---
-description: Privacy and permissions of the SendToKodi browser extension. No tracking, no analytics, no server in between. Why it needs activeTab, storage, contextMenus and the optional host permission for your Kodi address, and what it stores.
+description: >-
+  Privacy and permissions of the SendToKodi browser extension. No tracking, no analytics, no server in
+  between. Why it needs activeTab, storage, contextMenus and the optional host permission for your Kodi
+  address, and what it stores.
 ---
 
 # Privacy & permissions

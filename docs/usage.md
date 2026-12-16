@@ -1,5 +1,8 @@
 ---
-description: Use the SendToKodi extension. Play the current tab on Kodi, add videos to the Kodi queue, keyboard shortcuts Alt+Shift+K and Alt+Shift+Q, right-click Play on Kodi, paste any URL, stop playback, switch between Kodi devices.
+description: >-
+  Use the SendToKodi extension. Play the current tab on Kodi, add videos to the Kodi queue, keyboard shortcuts
+  Alt+Shift+K and Alt+Shift+Q, right-click Play on Kodi, paste any URL, stop playback, switch between Kodi
+  devices.
 ---
 
 # Usage
