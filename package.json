@@ -1,6 +1,6 @@
 {
   "name": "sendtokodi",
-  "version": "0.0.52",
+  "version": "0.0.53",
   "type": "module",
   "description": "send almost every stream from chrome to kodi with SendToKodi",
   "packageManager": "bun@1.4.5",
