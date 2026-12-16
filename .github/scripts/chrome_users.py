@@ -39,7 +39,13 @@ def badge(users):
 
 def main(output, live_url):
     try:
-        users = users_from_page(fetch(STORE_URL))
+        html = fetch(STORE_URL)
+        users = users_from_page(html)
+        if not users:
+            # Shows where the count sits when the store changes its page
+            print(f'Store page: {len(html)} characters')
+            for match in list(re.finditer(r'(?i)users?\b', html))[:8]:
+                print('  ...' + html[max(0, match.start() - 120) : match.end() + 40].replace('\n', ' ') + '...')
     except Exception as error:  # noqa: BLE001 - any failure falls back to the live file
         print(f'Could not read the store page: {error}')
         users = None
