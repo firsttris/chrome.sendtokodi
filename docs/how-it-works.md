@@ -1,5 +1,8 @@
 ---
-description: How the SendToKodi browser extension works. The Kodi JSON-RPC Player.Open request, the plugin:// URL of the SendToKodi add-on, optional host permissions in Manifest V3, the popup, the background service worker, storage and error handling.
+description: >-
+  How the SendToKodi browser extension works. The Kodi JSON-RPC Player.Open request, the plugin:// URL of the
+  SendToKodi add-on, optional host permissions in Manifest V3, the popup, the background service worker,
+  storage and error handling.
 ---
 
 # How it works

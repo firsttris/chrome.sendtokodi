@@ -1,5 +1,8 @@
 ---
-description: Connect the SendToKodi browser extension to Kodi. Allow remote control via HTTP in Kodi, enter IP address, port, username and password, grant the extension access, add several Kodi devices, use HTTPS behind a reverse proxy.
+description: >-
+  Connect the SendToKodi browser extension to Kodi. Allow remote control via HTTP in Kodi, enter IP address,
+  port, username and password, grant the extension access, add several Kodi devices, use HTTPS behind a
+  reverse proxy.
 ---
 
 # Setup

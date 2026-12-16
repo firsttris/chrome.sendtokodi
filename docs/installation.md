@@ -1,5 +1,7 @@
 ---
-description: Install the SendToKodi extension in Chrome, Firefox, Edge, Brave, Vivaldi, Opera or Firefox for Android, and the SendToKodi Kodi add-on it needs.
+description: >-
+  Install the SendToKodi extension in Chrome, Firefox, Edge, Brave, Vivaldi, Opera or Firefox for Android, and
+  the SendToKodi Kodi add-on it needs.
 ---
 
 # Installation

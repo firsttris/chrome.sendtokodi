@@ -1,5 +1,8 @@
 ---
-description: Develop the SendToKodi browser extension. Tech stack (TypeScript, Solid.js, Vite with CRXJS, Tailwind CSS, Biome, Vitest), local setup with hot reload, loading the extension in Chrome and Firefox, checks and tests, project structure, translations.
+description: >-
+  Develop the SendToKodi browser extension. Tech stack (TypeScript, Solid.js, Vite with CRXJS, Tailwind CSS,
+  Biome, Vitest), local setup with hot reload, loading the extension in Chrome and Firefox, checks and tests,
+  project structure, translations.
 ---
 
 # Development
@@ -100,16 +103,18 @@ values. The extension name and description in the stores come from `extName` and
 
 ## Writing documentation
 
-The documentation is Markdown in `docs/`, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
+The documentation is Markdown in `docs/`, built with [Zensical](https://zensical.org/), the successor of MkDocs Material,
 and published at [firsttris.github.io/chrome.sendtokodi](https://firsttris.github.io/chrome.sendtokodi/).
 
 ```bash
 pip install -r requirements-docs.txt
-mkdocs serve        # live preview at http://127.0.0.1:8000
-mkdocs build --strict
+zensical serve      # live preview at http://127.0.0.1:8000
+zensical build --strict
 ```
 
-`mkdocs.yml` holds the navigation; add new pages there. Every page starts with a `description` in its front matter,
+`mkdocs.yml` holds the navigation (Zensical reads it unchanged); add new pages there. `index.md` is the start page
+that presents the product in pictures (styles in `docs/assets/stylesheets/startpage.css`); `overview.md` lists
+every page. `overrides/main.html` adds the preview image for shared links and structured data for search engines. Every page starts with a `description` in its front matter,
 which becomes the page's meta description for search engines. Links between pages are relative Markdown links
 (`setup.md#several-kodi-devices`), which work on GitHub and on the site alike. Screenshots live in `docs/` next to the
 pages (copies of `store-assets/screenshots/`). `--strict` fails on broken links; CI runs it on every pull request that

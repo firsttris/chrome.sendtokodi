@@ -1,5 +1,8 @@
 ---
-description: Fix SendToKodi extension errors. Kodi not reachable, did not respond in time, wrong username or password, access not granted, "is the SendToKodi addon installed?", status Unknown, video doesn't play on Kodi, shortcuts don't work.
+description: >-
+  Fix SendToKodi extension errors. Kodi not reachable, did not respond in time, wrong username or password,
+  access not granted, "is the SendToKodi addon installed?", status Unknown, video doesn't play on Kodi,
+  shortcuts don't work.
 ---
 
 # Troubleshooting
