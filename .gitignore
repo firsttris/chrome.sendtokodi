@@ -23,6 +23,8 @@ src/components/__snapshots__/
 
 # MkDocs build (mkdocs build)
 site/
+# Zensical build cache
+.cache/
 
 # Playwright (bun run screenshots)
 test-results/

@@ -43,12 +43,16 @@
   height: auto;
   margin: 0 auto;
   border-radius: 0.6rem;
-  box-shadow: 0 0 0 1px var(--md-default-fg-color--lightest), 0 0.8rem 2.4rem rgb(0 0 0 / 18%);
+  box-shadow:
+    0 0 0 1px var(--md-default-fg-color--lightest),
+    0 0.8rem 2.4rem rgb(0 0 0 / 18%);
 }
 
 .md-typeset .showcase-shot--hero img {
   margin: 0 auto 1rem;
-  box-shadow: 0 0 0 1px var(--md-default-fg-color--lightest), 0 1.2rem 3.2rem rgb(0 0 0 / 26%);
+  box-shadow:
+    0 0 0 1px var(--md-default-fg-color--lightest),
+    0 1.2rem 3.2rem rgb(0 0 0 / 26%);
 }
 
 /* At most 16rem, but never wider than the column: 1rem is 20 px in the theme, more with a large font */
