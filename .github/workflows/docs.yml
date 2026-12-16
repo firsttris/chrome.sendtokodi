@@ -12,6 +12,7 @@ on:
       - 'mkdocs.yml'
       - 'requirements-docs.txt'
       - 'overrides/**'
+      - '.github/scripts/chrome_users.py'
       - '.github/workflows/docs.yml'
   pull_request:
     paths:
@@ -19,7 +20,11 @@ on:
       - 'mkdocs.yml'
       - 'requirements-docs.txt'
       - 'overrides/**'
+      - '.github/scripts/chrome_users.py'
       - '.github/workflows/docs.yml'
+  # Daily, for the user count of the Chrome Web Store badge (badges/chrome-users.json)
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -43,6 +48,15 @@ jobs:
           cache-dependency-path: requirements-docs.txt
       - run: pip install -r requirements-docs.txt
       - run: zensical build --strict
+      # The user count for the README badge, read from the store page, because shields.io
+      # and badgen.net no longer can (.github/scripts/chrome_users.py). A failed read keeps
+      # the live file and never stops the docs from being published.
+      - name: Chrome users badge
+        continue-on-error: true
+        run: |
+          mkdir -p site/badges
+          python .github/scripts/chrome_users.py site/badges/chrome-users.json \
+            https://firsttris.github.io/chrome.sendtokodi/badges/chrome-users.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
