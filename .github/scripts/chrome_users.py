@@ -44,7 +44,8 @@ def main(output, live_url):
         if not users:
             # Shows where the count sits when the store changes its page
             print(f'Store page: {len(html)} characters')
-            for match in list(re.finditer(r'(?i)users?\b', html))[:8]:
+            hints = re.finditer(r'(?i)[0-9][0-9,.   ]*\+?\s*users|users?(?![-_a-z])(?!-select)', html)
+            for match in [m for m in hints if 'user-select' not in html[m.start() : m.end() + 8]][:12]:
                 print('  ...' + html[max(0, match.start() - 120) : match.end() + 40].replace('\n', ' ') + '...')
     except Exception as error:  # noqa: BLE001 - any failure falls back to the live file
         print(f'Could not read the store page: {error}')
