@@ -18,8 +18,11 @@ import urllib.request
 
 STORE_URL = 'https://chromewebstore.google.com/detail/sendtokodi/gbcpfpcacakaadapjcdchbdmdnfbnbaf?hl=en'
 USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
-# "2,000 users", "1,234 users", "10,000+ users"; the store rounds large counts itself
-USERS = re.compile(r'>\s*([0-9][0-9,.]*\+?)\s+users?\s*<')
+# The store shows the count rounded and in its own element: <span>1K</span><span>users</span>.
+# The older form, "2,000 users" or "10,000+ users" in one element, still counts.
+USERS = re.compile(
+    r'>\s*([0-9][0-9,.]*[KkMm]?\+?)\s*(?:</span>\s*<span[^>]*>\s*)?users?\s*<'
+)
 
 
 def fetch(url):
