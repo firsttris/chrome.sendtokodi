@@ -27,6 +27,10 @@ player, subtitles and remote. No screen mirroring, no tracking, no server in bet
 
 🖼️ **[Tour in pictures](https://firsttris.github.io/chrome.sendtokodi/)**: popup, context menu, shortcuts and several Kodi devices
 
+🤖 **Let an agent set it up**: give Claude Code or another coding agent SSH access to your Kodi device for the Kodi side, see [Quick start](#quick-start)
+
+<sub>Deutsch: SendToKodi ist die Browser-Erweiterung für Chrome, Firefox und Edge, die das Video im aktuellen Tab mit einem Klick auf Kodi abspielt, von YouTube, Twitch, Vimeo und über 1000 weiteren Websites. Die Erweiterung gibt es auf Deutsch und Englisch, die [Dokumentation](https://firsttris.github.io/chrome.sendtokodi/) auf Englisch.</sub>
+
 </div>
 
 ## Why SendToKodi?
@@ -37,6 +41,10 @@ Instead of mirroring your screen or typing a URL into Kodi, you click the SendTo
 on its own. Your browser only sends the link; the
 [SendToKodi Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi) resolves it with
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) and plays it.
+
+**For whom?** Anyone who watches videos in Chrome, Firefox, Edge, Brave, Vivaldi or Opera and has Kodi 19 or newer
+on a TV, streaming box or PC in the same network (or reachable through a VPN or reverse proxy), with the
+[SendToKodi Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi) installed there.
 
 - **One click, no copy and paste**: the URL of the current tab is already filled in
 - **Kodi does the playing**: best quality, Kodi's player and remote, and your laptop can go to sleep
@@ -94,6 +102,12 @@ Also: English and German, following the browser language, and Manifest V3.
    *Settings → System information → Network*.
 4. **Connect**: click the SendToKodi icon, then the ⚙️ gear, enter IP, port, username and password and click
    **Test Connection**. When the browser asks for access to your Kodi, click **Allow**.
+
+**From an agent:** steps 2 and 3 happen on the Kodi device. For Kodi on LibreELEC, CoreELEC or a Linux box, give
+Claude Code or another coding agent SSH access to it and say: "Install the SendToKodi add-on on my Kodi and turn on
+remote control via HTTP with a username and password, following the
+[add-on's installation guide](https://firsttris.github.io/plugin.video.sendtokodi/installation.html). Tell me the IP
+address and port." Then install the extension and connect as in step 4.
 
 When the badge says **Online**, open a video and press **Play**. Several devices, HTTPS and Kodi on another network:
 [Setup guide](https://firsttris.github.io/chrome.sendtokodi/setup.html).
@@ -172,17 +186,39 @@ Everything in detail, with search: **https://firsttris.github.io/chrome.sendtoko
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)](https://bun.sh)
+[![Solid](https://img.shields.io/badge/Solid-2c4f7c?logo=solid&logoColor=white)](https://www.solidjs.com)
 [![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-17b2e7)](https://firsttris.github.io/chrome.sendtokodi/how-it-works.html)
 
-Building, loading the extension in Chrome and Firefox, checks, tests and releases:
-[CONTRIBUTING.md](./CONTRIBUTING.md) and [Development](https://firsttris.github.io/chrome.sendtokodi/development.html).
+Requires [Bun](https://bun.sh) (the version in `packageManager` in `package.json`) and Git.
+
+```bash
+git clone https://github.com/firsttris/chrome.sendtokodi.git && cd chrome.sendtokodi
+bun install
+bun run start           # development build with hot reload into dist/, Firefox: bun run start:firefox
+```
+
+Then load `dist/` as an unpacked extension (`chrome://extensions/` → *Developer mode* → *Load unpacked*). Firefox,
+checks, tests and releases: [CONTRIBUTING.md](./CONTRIBUTING.md) and
+[Development](https://firsttris.github.io/chrome.sendtokodi/development.html).
+
+| Folder | Content |
+|---|---|
+| `src/background.ts` | Service worker (event page in Firefox): context menu, keyboard shortcuts, badge |
+| `src/components` | Popup, settings page, connection form and manager |
+| `src/provider` | State: saved connections and Kodi actions |
+| `src/lib` | JSON-RPC client for Kodi, plugin URLs, permissions, connection storage, with tests |
+| `public/_locales` | Translations (`en`, `de`) |
+| `store-assets` | Banners, screenshots and the store description |
+| `docs` | The documentation, built with Zensical |
 
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome! If a site does not play although the extension reports success,
 the cause is on the Kodi side: please report it at the
-[Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi/issues).
+[Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi/issues). Please run
+`bun run check && bun run typecheck && bun run test` before opening a pull request.
 
 **Thanks to our contributors:**
 [@eeshugerman](https://github.com/eeshugerman) (Mozilla support, [#3](https://github.com/firsttris/chrome.sendtokodi/pull/3)),
@@ -194,7 +230,7 @@ the cause is on the Kodi side: please report it at the
 
 ⭐ **Like SendToKodi?** A [star on GitHub](https://github.com/firsttris/chrome.sendtokodi) helps others find it.
 
-[Report a bug](https://github.com/firsttris/chrome.sendtokodi/issues/new) &nbsp;·&nbsp; [Request a feature](https://github.com/firsttris/chrome.sendtokodi/issues/new) &nbsp;·&nbsp; [Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi)
+[Report a bug](https://github.com/firsttris/chrome.sendtokodi/issues/new) &nbsp;·&nbsp; [Request a feature](https://github.com/firsttris/chrome.sendtokodi/issues/new) &nbsp;·&nbsp; [Documentation](https://firsttris.github.io/chrome.sendtokodi/) &nbsp;·&nbsp; [Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi)
 
 <sub>License: <a href="LICENSE.md">MIT</a> · © Tristan Teufel and contributors<br>
 Kodi is a trademark of the XBMC Foundation. Chrome, Firefox and Edge are trademarks of their owners. This project is not affiliated with the XBMC Foundation, Google, Mozilla or Microsoft.</sub>

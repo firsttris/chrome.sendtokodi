@@ -162,4 +162,7 @@ Turn on remote control in Kodi, enter its address in the extension, test the con
 
 [Install](installation.md){ .md-button .md-button--primary } [All features](overview.md){ .md-button } [Source on GitHub](https://github.com/firsttris/chrome.sendtokodi){ .md-button }
 
+<p class="showcase-note" markdown>Kodi on LibreELEC, CoreELEC or a Linux box? Give Claude Code or another coding agent SSH access
+and let it install the Kodi add-on and turn on remote control, following the [add-on's installation guide](https://firsttris.github.io/plugin.video.sendtokodi/installation.html).</p>
+
 </div>
