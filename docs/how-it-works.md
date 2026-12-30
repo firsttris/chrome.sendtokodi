@@ -121,6 +121,8 @@ The manifest is shared. At build time `vite.config.ts` adjusts it for Firefox:
 - The background script becomes an event page instead of a service worker.
 - `browser_specific_settings.gecko` sets the add-on ID, the minimum version and "no data collected".
 
+Everything else, including the `chrome.*` namespace, works in Firefox as is.
+
 ## Why it is built this way
 
 - **No content scripts.** No code in your pages: fast, few permissions, nothing breaks when sites change.

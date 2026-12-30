@@ -49,7 +49,7 @@ The extension asks only for this address, never for the websites you visit ([why
 
 ## Several Kodi devices
 
-- Add one with **New connection** on the settings page (or **+** in the popup's settings). Each has its own name,
+- Add one with **New connection** on the settings page (or **+**, *New*, in the popup's settings). Each has its own name,
   address, login and permission prompt.
 - The dropdown in the popup picks the active device, also for the context menu and the shortcuts.
 - The badge shows whether it is **Online** or **Offline**.

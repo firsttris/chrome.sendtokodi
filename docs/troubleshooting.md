@@ -32,7 +32,7 @@ standby.
 
 ### "Wrong username or password"
 
-Use exactly the login from Kodi's *Settings → Services → Control*; both are case-sensitive. Behind a reverse proxy,
+Kodi answered *401 Unauthorized*. Use exactly the login from Kodi's *Settings → Services → Control*; both are case-sensitive. Behind a reverse proxy,
 it must forward the `Authorization` header.
 
 ### "Access to Kodi was not granted. Please allow access when asked."
@@ -48,7 +48,7 @@ Enter the address in the settings, or pick another connection in the dropdown.
 
 ### "Kodi responded with an error (…)"
 
-The number is the HTTP status:
+The number is the HTTP status (other than 200 and 401):
 
 - `403`: Kodi's web server denies the request.
 - `404`: a web server, but not Kodi's JSON-RPC (a wrong reverse proxy path, for example).
