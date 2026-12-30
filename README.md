@@ -16,7 +16,7 @@ player, subtitles and remote. No screen mirroring, no tracking, no server in bet
 [![Check Build](https://github.com/firsttris/chrome.sendtokodi/actions/workflows/check_build.yml/badge.svg)](https://github.com/firsttris/chrome.sendtokodi/actions/workflows/check_build.yml)
 [![Release](https://img.shields.io/github/v/release/firsttris/chrome.sendtokodi?logo=github&label=release)](https://github.com/firsttris/chrome.sendtokodi/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE.md)
-[![Docs](https://img.shields.io/badge/Docs-firsttris.github.io-17b2e7?logo=zensical&logoColor=white)](https://firsttris.github.io/chrome.sendtokodi/)
+[![Docs](https://img.shields.io/badge/Docs-firsttris.github.io-17b2e7)](https://firsttris.github.io/chrome.sendtokodi/)
 
 [Why?](#why-sendtokodi) •
 [Features](#features) •
@@ -29,7 +29,7 @@ player, subtitles and remote. No screen mirroring, no tracking, no server in bet
 
 🤖 **Let an agent set it up**: give Claude Code or another coding agent SSH access to your Kodi device for the Kodi side, see [Quick start](#quick-start)
 
-<sub>Deutsch: SendToKodi ist die Browser-Erweiterung für Chrome, Firefox und Edge, die das Video im aktuellen Tab mit einem Klick auf Kodi abspielt, von YouTube, Twitch, Vimeo und über 1000 weiteren Websites. Die Erweiterung gibt es auf Deutsch und Englisch, die [Dokumentation](https://firsttris.github.io/chrome.sendtokodi/) auf Englisch.</sub>
+<sub>Deutsch: SendToKodi ist die Browser-Erweiterung für Chrome, Firefox und Edge, die das Video im aktuellen Tab mit einem Klick auf Kodi abspielt, von YouTube, Twitch, Vimeo und über 1000 weiteren Websites. Die Erweiterung gibt es auf Deutsch und Englisch, in der [Dokumentation](https://firsttris.github.io/chrome.sendtokodi/de/) sind Startseite und Übersicht auf Deutsch, die übrigen Seiten auf Englisch.</sub>
 
 </div>
 
@@ -211,7 +211,7 @@ checks, tests and releases: [CONTRIBUTING.md](./CONTRIBUTING.md) and
 | `src/lib` | JSON-RPC client for Kodi, plugin URLs, permissions, connection storage, with tests |
 | `public/_locales` | Translations (`en`, `de`) |
 | `store-assets` | Banners, screenshots and the store description |
-| `docs` | The documentation, built with Zensical |
+| `docs`, `website` | The documentation and the Astro Starlight project that builds it |
 
 ## Contributing
 

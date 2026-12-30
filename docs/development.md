@@ -83,7 +83,7 @@ and the connection handling (`src/lib/connections.test.ts`); add tests next to t
 | `public/_locales/` | Translations (`en`, `de`) |
 | `public/icons/` | Extension icons |
 | `store-assets/` | Banners, screenshots and the store description |
-| `docs/`, `mkdocs.yml` | This documentation |
+| `docs/`, `website/` | This documentation and the website built from it |
 | `.github/workflows/` | CI, version bump, release and docs workflows |
 
 ## Translations
@@ -103,22 +103,21 @@ values. The extension name and description in the stores come from `extName` and
 
 ## Writing documentation
 
-The documentation is Markdown in `docs/`, built with [Zensical](https://zensical.org/), the successor of MkDocs Material,
-and published at [firsttris.github.io/chrome.sendtokodi](https://firsttris.github.io/chrome.sendtokodi/).
+The documentation is Markdown in `docs/`. `website/` builds it with [Astro Starlight](https://starlight.astro.build/)
+and [@speicherstadt/docs](https://github.com/Speicherstadt/bausteine/tree/main/packages/docs), published at
+[firsttris.github.io/chrome.sendtokodi](https://firsttris.github.io/chrome.sendtokodi/).
 
 ```bash
-pip install -r requirements-docs.txt
-zensical serve      # live preview at http://127.0.0.1:8000
-zensical build --strict
+cd website
+bun install
+bun run dev                              # live preview
+bun run build && bun run check:dist      # what CI checks, with bun run typecheck
 ```
 
-`mkdocs.yml` holds the navigation (Zensical reads it unchanged); add new pages there. `index.md` is the start page
-that presents the product in pictures (styles in `docs/assets/stylesheets/startpage.css`); `overview.md` lists
-every page. `overrides/main.html` adds the preview image for shared links and structured data for search engines. Every page starts with a `description` in its front matter,
-which becomes the page's meta description for search engines. Links between pages are relative Markdown links
-(`setup.md#several-kodi-devices`), which work on GitHub and on the site alike. Screenshots live in `docs/` next to the
-pages (copies of `store-assets/screenshots/`). `--strict` fails on broken links; CI runs it on every pull request that
-touches the docs. The README on GitHub stays the short overview and links here for details.
+- A new page needs a `description` in its front matter and an entry in `website/src/nav.ts`.
+- The start page (`index.md`) and `overview.md` exist in English and German (`docs/de/`): change both in the same pull request.
+- Links between pages are relative Markdown links (`setup.md#several-kodi-devices`), which work on GitHub and on the site.
+- Screenshots live in `docs/` next to the pages.
 
 ## Screenshots
 

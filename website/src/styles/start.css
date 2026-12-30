@@ -1,0 +1,6 @@
+/* Six cards on the start page: three columns on the desktop instead of a half-empty second row */
+@media screen and (min-width: 60em) {
+  .sl-markdown-content .showcase-cards--six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
