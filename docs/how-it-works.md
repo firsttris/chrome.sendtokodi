@@ -1,15 +1,13 @@
 ---
 description: >-
-  How the SendToKodi browser extension works. The Kodi JSON-RPC Player.Open request, the plugin:// URL of the
-  SendToKodi add-on, optional host permissions in Manifest V3, the popup, the background service worker,
-  storage and error handling.
+  How SendToKodi works: the JSON-RPC request to Kodi, the plugin URL, optional host permissions, the popup,
+  background worker and storage.
 ---
 
 # How it works
 
-The extension is small on purpose: it has to get a URL from the browser to Kodi and report whether Kodi accepted it.
-Resolving the website and playing it is the Kodi add-on's job. This page shows the request, the parts of the
-extension and the decisions behind them.
+The extension gets a URL from the browser to Kodi and reports whether Kodi accepted it. Resolving and playing it is
+the Kodi add-on's job.
 
 ## The request to Kodi
 
@@ -29,21 +27,23 @@ Kodi has a [JSON-RPC API](https://kodi.wiki/view/JSON-RPC_API) on its web server
 }
 ```
 
-The `file` is a plugin URL of the SendToKodi Kodi add-on. Kodi starts the add-on with it, the add-on resolves the
-website with yt-dlp and hands the stream to Kodi's player. The extension builds two forms of the URL:
+The `file` is a plugin URL of the SendToKodi Kodi add-on, which resolves the website with yt-dlp and hands the
+stream to Kodi's player. There are two forms:
 
 | Action | Plugin URL |
 |---|---|
 | Play | `plugin://plugin.video.sendtokodi/?<media URL>` (the legacy form; the add-on reads everything after `?` as the URL, so it is not encoded) |
 | Queue | `plugin://plugin.video.sendtokodi/?action=queue&url=<encoded URL>&title=<encoded title>` |
 
-*Stop* calls `Player.GetActivePlayers` and then `Player.Stop` for each player; the reachability check calls
-`JSONRPC.Ping`. Everything is in `src/lib/kodi.ts`, with tests next to it. Requests time out after eight seconds.
+- *Stop* calls `Player.GetActivePlayers`, then `Player.Stop` for each player.
+- The reachability check calls `JSONRPC.Ping`.
+- Requests time out after eight seconds. The code is in `src/lib/kodi.ts`, with tests next to it.
 
-Kodi answers `"result": "OK"` as soon as it has accepted the item, before the website is resolved. That is why the
-extension can report success while Kodi later shows *Could not resolve the url*: the two halves report
-independently. The add-on's documentation describes the
-[plugin URL in full](https://firsttris.github.io/plugin.video.sendtokodi/integration.html).
+> [!NOTE]
+> Kodi answers `"result": "OK"` before it resolves the website. So the extension can report success while Kodi then
+> shows *Could not resolve the url*.
+
+The add-on documents the [plugin URL in full](https://firsttris.github.io/plugin.video.sendtokodi/integration.html).
 
 ## Errors
 
@@ -63,19 +63,18 @@ Only `timeout` and `unreachable` mark a connection as *Offline*; a 401 proves Ko
 
 ## Permissions: optional host access
 
-The extension is Manifest V3 and asks for as little as possible:
+The extension is Manifest V3:
 
-- `activeTab` gives the URL and title of the current tab, only after a click on the icon or a shortcut.
-- `storage` and `contextMenus` for the settings and the menu entries.
+- `activeTab` gives URL and title of the current tab, only after a click on the icon or a shortcut.
+- `storage` and `contextMenus` cover settings and menu entries.
 - The Kodi address is an **optional host permission** (`optional_host_permissions` for `http://*/*` and
-  `https://*/*`). Nothing is granted at install time; `chrome.permissions.request` asks for exactly the origin of the
-  connection (`http://192.168.1.100/*`) the first time you test or play. Ports are not part of match patterns, so
-  one grant covers any port on that host.
+  `https://*/*`). Nothing is granted at install time.
+- `chrome.permissions.request` asks for the connection's origin (`http://192.168.1.100/*`). Match patterns have no
+  ports, so one grant covers every port of that host.
 
-Browsers only allow the permission prompt inside a user gesture, and in Firefox it must be the first asynchronous
-call in the click handler. The popup and the settings page therefore request the permission before anything else.
-The background worker (context menu, shortcuts) cannot prompt at all; it checks with `chrome.permissions.contains`
-and, when the permission is missing, shows the error on the badge and opens the settings page.
+Browsers only allow the prompt inside a user gesture; in Firefox it must be the first asynchronous call in the click
+handler. The background worker cannot prompt: it checks `chrome.permissions.contains`, shows the error on the badge
+and opens the settings page.
 
 ## Parts of the extension
 
@@ -94,32 +93,38 @@ flowchart LR
     K -- "POST /jsonrpc" --> Kodi
 ```
 
-- **Popup and settings page** are the same Solid.js app (`src/renderApp.tsx`) with different root components. The
-  `StoreProvider` holds the connections and writes them to `chrome.storage.sync` with a short debounce, because sync
-  storage allows only a limited number of writes per minute. The `ApiProvider` runs the Kodi actions, holds the status
-  message and the reachability of the active connection.
-- **The background service worker** registers the two context menu entries on install and on browser start, listens
-  to menu clicks and to the two commands, loads the active connection from storage and sends the request. It never
-  shows UI; the result goes to the toolbar badge (**✓** or **!**, with the message as the icon's tooltip) for four
-  seconds. In Firefox the same file runs as an event page, which the build configures.
-- **Storage** is `chrome.storage.sync`: the list of connections and the ID of the selected one. On load, connections
-  are repaired (missing IDs, duplicate names, missing ports) so old data from earlier versions keeps working.
-- **Translations** come from `public/_locales/<lang>/messages.json` via `chrome.i18n`; English and German exist and
-  the browser picks by its UI language.
+### Popup and settings page
+
+One Solid.js app (`src/renderApp.tsx`) with different root components:
+
+- `StoreProvider` holds the connections and writes them to storage with a short debounce, because sync storage limits
+  writes per minute.
+- `ApiProvider` runs the Kodi actions and holds the status message and reachability.
+
+### Background worker
+
+- Registers the two context menu entries on install and browser start.
+- Handles menu clicks and the two commands with the active connection.
+- Shows no UI: the result is a badge (**✓** or **!**, message as tooltip) for four seconds.
+- Runs as an event page in Firefox.
+
+### Storage and translations
+
+- `chrome.storage.sync` holds the connections and the selected ID. On load, missing IDs and ports and duplicate names
+  are repaired, so old data keeps working.
+- `public/_locales/<lang>/messages.json` via `chrome.i18n`: English and German, picked by the browser's UI language.
 
 ## Firefox and Chrome from one source
 
-The manifest is shared; `vite.config.ts` adjusts it for Firefox at build time: the background script becomes an event
-page instead of a service worker, and `browser_specific_settings.gecko` sets the add-on ID, the minimum Firefox version
-and declares that no data is collected. Everything else, including the `chrome.*` namespace, works in Firefox as is.
+The manifest is shared. At build time `vite.config.ts` adjusts it for Firefox:
+
+- The background script becomes an event page instead of a service worker.
+- `browser_specific_settings.gecko` sets the add-on ID, the minimum version and "no data collected".
 
 ## Why it is built this way
 
-- **No content scripts.** The extension never injects code into pages, which keeps it fast, keeps the permission list
-  short and avoids breaking on site changes. The URL of the tab is all it needs.
-- **No server in between.** The browser talks to Kodi on the local network. Nothing to host, nothing to trust, nothing
-  that can go offline.
-- **Resolving on the Kodi side.** yt-dlp runs where the video is played. The extension stays the same when yt-dlp
-  changes, and the same Kodi add-on serves Android, iOS and scripts.
-- **Optional host permission instead of `<all_urls>`.** The stores and the users see an extension that asks for one
-  address, and the prompt names it.
+- **No content scripts.** No code in your pages: fast, few permissions, nothing breaks when sites change.
+- **No server in between.** Nothing to host, trust or go offline.
+- **Resolving on the Kodi side.** yt-dlp runs where the video plays, and the same add-on serves Android, iOS and
+  scripts.
+- **Optional host permission instead of `<all_urls>`.** The prompt names the one address.

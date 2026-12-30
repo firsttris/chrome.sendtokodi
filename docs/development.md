@@ -1,23 +1,25 @@
 ---
 description: >-
-  Develop the SendToKodi browser extension. Tech stack (TypeScript, Solid.js, Vite with CRXJS, Tailwind CSS,
-  Biome, Vitest), local setup with hot reload, loading the extension in Chrome and Firefox, checks and tests,
+  Develop SendToKodi: tech stack, local setup with hot reload, loading it in Chrome and Firefox, checks,
   project structure, translations.
 ---
 
 # Development
 
-Bug reports and feature ideas go to the [issues](https://github.com/firsttris/chrome.sendtokodi/issues), and code
-changes as a pull request against `master`. If a website doesn't play on Kodi, the cause is usually in the
-[Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi) (yt-dlp), not in this extension.
+Bug reports and ideas go to the [issues](https://github.com/firsttris/chrome.sendtokodi/issues), code changes as a
+pull request against `master`.
+
+> [!NOTE]
+> A website that doesn't play on Kodi is usually a matter for the
+> [Kodi add-on](https://github.com/firsttris/plugin.video.sendtokodi) (yt-dlp), not this extension.
 
 ## Tech stack
 
 TypeScript · [Solid.js](https://www.solidjs.com/) · [Vite](https://vite.dev/) with [CRXJS](https://crxjs.dev/) ·
 [Tailwind CSS v4](https://tailwindcss.com/) · [Biome](https://biomejs.dev/) · [Vitest](https://vitest.dev/)
 
-The UI follows the [shadcn/ui](https://ui.shadcn.com/) look: the design tokens live in `src/index.css`, the primitives
-(Button, Input, Switch, Alert, …) in `src/components/ui.tsx`, and the icons are from [Lucide](https://lucide.dev/).
+UI in the [shadcn/ui](https://ui.shadcn.com/) look: tokens in `src/index.css`, primitives (Button, Input, Switch,
+Alert, …) in `src/components/ui.tsx`, icons from [Lucide](https://lucide.dev/).
 
 ## Setup
 
@@ -39,20 +41,19 @@ bun run build:firefox
 
 ## Load the extension
 
-=== "Chrome, Edge, Brave"
+### Chrome, Edge, Brave
 
-    1. Open `chrome://extensions/` (`edge://extensions/` in Edge).
-    2. Turn on **Developer mode** (top right).
-    3. Click **Load unpacked** and pick the `dist` folder.
+1. Open `chrome://extensions/` (`edge://extensions/` in Edge).
+2. Turn on **Developer mode** (top right).
+3. Click **Load unpacked** and pick the `dist` folder.
 
-=== "Firefox"
+### Firefox
 
-    1. Open `about:debugging`.
-    2. Click **This Firefox** → **Load Temporary Add-on…**.
-    3. Pick `dist/manifest.json`.
+1. Open `about:debugging`.
+2. Click **This Firefox** → **Load Temporary Add-on…**.
+3. Pick `dist/manifest.json`.
 
-During `bun run start` the extension reloads automatically when you change code. A temporary add-on in Firefox is
-removed when the browser closes; load it again next time.
+With `bun run start` the extension reloads on code changes. Firefox drops a temporary add-on when it closes.
 
 ## Checks and tests
 
@@ -63,9 +64,9 @@ bun run typecheck   # tsc
 bun run test        # Vitest
 ```
 
-CI runs the same checks, both builds and `web-ext lint` on the Firefox build for every pull request (see
-[Releases](releases.md#continuous-integration)). The unit tests cover the JSON-RPC client (`src/lib/kodi.test.ts`)
-and the connection handling (`src/lib/connections.test.ts`); add tests next to the code you change.
+CI also runs both builds and `web-ext lint` on every pull request ([details](releases.md#continuous-integration)).
+Unit tests cover the JSON-RPC client (`src/lib/kodi.test.ts`) and the connections (`src/lib/connections.test.ts`);
+add tests next to the code you change.
 
 ## Project structure
 
@@ -88,10 +89,11 @@ and the connection handling (`src/lib/connections.test.ts`); add tests next to t
 
 ## Translations
 
-Texts live in `public/_locales/<language>/messages.json`. Add new keys to **every** language. To add a language, copy
-`en/messages.json` into a new folder named after the
+Texts are in `public/_locales/<language>/messages.json`; add new keys to **every** language.
+
+To add one, copy `en/messages.json` into a folder named after the
 [locale code](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) and translate the `message`
-values. The extension name and description in the stores come from `extName` and `extDescription`.
+values. `extName` and `extDescription` are the name and description in the stores.
 
 ## Conventions
 
@@ -121,16 +123,14 @@ bun run build && bun run check:dist      # what CI checks, with bun run typechec
 
 ## Screenshots
 
-The pictures of the popup and the options page (`docs/*.png` and `store-assets/screenshots/`) are
-taken by `screenshots/screenshots.spec.ts`: the built pages run as plain pages in Chromium, with a
-stand-in for the extension API (`screenshots/chrome-stub.ts`: two Kodi connections, the English
-messages, a YouTube video in the active tab) and Kodi's JSON-RPC answered by the test.
+`screenshots/screenshots.spec.ts` takes the pictures of popup and options page (`docs/*.png`,
+`store-assets/screenshots/`). The built pages run in Chromium with a stand-in for the extension API
+(`screenshots/chrome-stub.ts`) and a faked Kodi.
 
 ```bash
 bun run screenshots
 ```
 
 After a change to the look, run **Update screenshots** (Actions → Run workflow,
-`.github/workflows/screenshots.yml`) on the branch: it takes the pictures in the official
-Playwright image and commits the ones that changed. The banners in `store-assets/banner/` are made
-by hand.
+`.github/workflows/screenshots.yml`) on the branch: it commits the pictures that changed. The banners in
+`store-assets/banner/` are made by hand.
