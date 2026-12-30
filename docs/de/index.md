@@ -22,7 +22,7 @@ Vimeo und über 1000 weitere Websites.</p>
 
 [Installieren](../installation.md){ .md-button .md-button--primary } [In 3 Schritten einrichten](../setup.md){ .md-button }
 
-<p class="showcase-hinweis" markdown>Kostenlos und Open Source, ohne Tracking. Braucht das [Kodi-Addon SendToKodi](https://firsttris.github.io/plugin.video.sendtokodi/). Die verlinkten Seiten sind auf Englisch.</p>
+<p class="showcase-hinweis" markdown>Kostenlos und Open Source, ohne Tracking. Braucht das [Kodi-Addon SendToKodi](https://firsttris.github.io/plugin.video.sendtokodi/).</p>
 
 </div>
 
@@ -144,7 +144,7 @@ Aus dem [Chrome Web Store](https://chrome.google.com/webstore/detail/sendtokodi/
 <div markdown>
 **📦 2. Kodi-Addon**
 
-Installiere es aus dem SendToKodi-Repository; yt-dlp hält es selbst aktuell.
+Installiere es aus dem SendToKodi-Repository; das Addon hält yt-dlp selbst aktuell.
 [Kodi-Addon](https://firsttris.github.io/plugin.video.sendtokodi/installation.html)
 </div>
 <div markdown>

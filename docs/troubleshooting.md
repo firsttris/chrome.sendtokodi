@@ -28,7 +28,7 @@ page.
 ### "Kodi did not respond in time – check IP address and port"
 
 No answer within eight seconds. Usually the IP belongs to another device, the port is not Kodi's, or Kodi is in
-standby.
+standby. Check the address and whether Kodi is awake.
 
 ### "Wrong username or password"
 
