@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!public/_locales", "!overrides"]
+    "includes": ["**", "!public/_locales"]
   },
   "assist": {
     "actions": {

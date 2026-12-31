@@ -21,10 +21,9 @@ yarn-debug.log*
 yarn-error.log*
 src/components/__snapshots__/
 
-# MkDocs build (mkdocs build)
-site/
-# Zensical build cache
-.cache/
+# Documentation website (website/)
+website/dist/
+website/.astro/
 
 # Playwright (bun run screenshots)
 test-results/
