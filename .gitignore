@@ -27,3 +27,6 @@ website/.astro/
 
 # Playwright (bun run screenshots)
 test-results/
+
+# Python
+__pycache__/
